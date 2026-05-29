@@ -2,6 +2,12 @@
 
 一个基于 Spring Boot + Vue 3 的前后端分离餐饮管理系统，包含管理后台和用户门户两个端，支持基于用户的协同过滤推荐算法。
 
+![系统截图1](picture/c2da4119ac8f9d9aca51bcb8b05a084a.png)
+
+![系统截图2](picture/464e8e14982385a1281a0c8a0e9c14c4.png)
+
+![系统截图3](picture/76a796e1c3becc342da506044fb7e8e5.png)
+
 ## 技术栈
 
 ### 后端
