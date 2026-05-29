@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.catering.mapper.DishFavoriteMapper">
+
+    <select id="findUserIdsByDishId" resultType="java.lang.Long">
+        SELECT user_id FROM dish_favorite WHERE dish_id = #{dishId}
+    </select>
+
+    <select id="findCoFavoritedDishes" resultType="map">
+        SELECT df.dish_id as dishId, COUNT(*) as cnt
+        FROM dish_favorite df
+        WHERE df.user_id IN
+        <foreach collection="userIds" item="uid" open="(" separator="," close=")">
+            #{uid}
+        </foreach>
+        AND df.dish_id != #{excludeDishId}
+        AND df.user_id != #{excludeUserId}
+        GROUP BY df.dish_id
+        ORDER BY cnt DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>
